@@ -12,12 +12,12 @@ const MainContainer = () => {
     const mainMovie = movies[0];
     // console.log(mainMovie);
 
-    const {original_title, overview, id } = mainMovie;
+    const {original_title, overview, id, backdrop_path } = mainMovie;
 
   return (
     <div className="relative isolate min-h-[min(86vh,58rem)] overflow-hidden bg-zinc-950">
         <VideoTitle title={original_title} overview={overview} movieId={id}/>
-        <VideoBg movieId={id}/>
+        <VideoBg movieId={id} backdropPath={backdrop_path}/>
 
     </div>
   )

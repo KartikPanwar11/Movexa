@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import useMovieTrailer from "../hooks/useMovieTrailer";
+import { IMG_BASE_URL } from "../utils/constants";
 
 // Load YouTube's IFrame Player API script once and reuse it
 let youTubeApi;
@@ -17,7 +18,7 @@ const loadYouTubeApi = () => {
   return youTubeApi;
 };
 
-const VideoBg = ({movieId}) => {
+const VideoBg = ({movieId, backdropPath}) => {
 
     const trailerVideo = useSelector(store=> store.movies?.trailerVideo);
     useMovieTrailer(movieId);
@@ -92,6 +93,13 @@ const VideoBg = ({movieId}) => {
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden bg-zinc-950">
+      {backdropPath && (
+        <img
+          src={IMG_BASE_URL + "w1280" + backdropPath}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-black/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-black/30" />
       {videoKey && (
