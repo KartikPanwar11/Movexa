@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "./Header";
 import useNowPlayingMovies from "../hooks/useNowPlayingMovies";
 import MainContainer from "./MainContainer";
@@ -12,6 +13,7 @@ import Footer from "./Footer";
 const Browse = () => {
 
   const showAiSearch = useSelector(store=>store.ai.showAiSearch);
+  const [selectedLanguage, setSelectedLanguage] = useState("hi");
 
   useNowPlayingMovies();
   usePopularMovies();
@@ -20,9 +22,12 @@ const Browse = () => {
 
   return (
     <div className="min-h-screen bg-[#08090b] text-white">
-      <Header/>
+      <Header
+        selectedLanguage={selectedLanguage}
+        onLanguageChange={setSelectedLanguage}
+      />
       {
-        showAiSearch ? <AiSearchPage/> : <> 
+        showAiSearch ? <AiSearchPage selectedLanguage={selectedLanguage} /> : <>
                                         <MainContainer/>
                                         <SecondaryContainer/> 
                                       </>

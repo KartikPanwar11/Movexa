@@ -11,7 +11,7 @@ import purple from "../assets/pfp/purple.png"
 import { toggleAiSearch } from "../utils/aiSlice";
 import HeaderSearch from "./HeaderSearch";
 
-const Header = () => {
+const Header = ({ selectedLanguage, onLanguageChange }) => {
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -75,6 +75,29 @@ const Header = () => {
       </Link>
       
       {user &&<div className="flex items-center gap-3 sm:gap-4">
+        {showAiSearch && (
+          <div className="relative">
+            <select
+              aria-label="Select language"
+              value={selectedLanguage}
+              onChange={(event) => onLanguageChange(event.target.value)}
+              className="h-10 w-[86px] appearance-none rounded-full border border-white/25 bg-zinc-900/80 py-2 pl-3 pr-8 text-xs font-semibold text-white backdrop-blur-xl focus:outline-none focus:ring-2 focus:ring-violet-300/70 sm:w-[112px] sm:text-sm"
+            >
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="cn">中文</option>
+              <option value="es">Español</option>
+            </select>
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-white/70"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        )}
         <HeaderSearch />
         <button
           className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border border-white/35 bg-white/15 px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_1px_rgb(255_255_255_/_0.45),0_8px_30px_rgb(0_0_0_/_0.25)] backdrop-blur-xl transition duration-300 hover:border-white/60 hover:bg-white/25 hover:shadow-[inset_0_1px_1px_rgb(255_255_255_/_0.65),0_10px_35px_rgb(0_0_0_/_0.35)] focus:outline-none focus:ring-2 focus:ring-white/70 focus:ring-offset-2 focus:ring-offset-zinc-900 sm:px-4 sm:py-2.5 sm:text-sm"

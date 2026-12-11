@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toggleAiSearch } from "../utils/aiSlice";
 import { IMG_BASE_URL } from "../utils/constants";
 import AiMovieSuggestions from "./AiMovieSuggestions";
+import lang from "../utils/languageConst";
 
 // Starter ideas shown under the search bar
 const starterIdeas = [
@@ -12,7 +13,7 @@ const starterIdeas = [
   "Thrillers with a twist",
 ];
 
-const AiSearch = () => {
+const AiSearch = ({ selectedLanguage }) => {
   const dispatch = useDispatch();
   const inputRef = useRef(null);
   const [query, setQuery] = useState("");
@@ -97,7 +98,7 @@ const AiSearch = () => {
               onChange={handleInputChange}
               autoFocus
               aria-label="What are you in the mood for?"
-              placeholder="What are you in the mood for?"
+              placeholder={lang[selectedLanguage].gptSearchPlaceholder}
               className="min-w-0 flex-1 bg-transparent text-base text-[#ededef] outline-none placeholder:text-[#6e6e76]"
             />
 
@@ -105,7 +106,9 @@ const AiSearch = () => {
               type="submit"
               className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#ededef] px-3.5 text-sm font-medium text-[#0a0a0b] transition-opacity hover:opacity-90 sm:px-[18px]"
             >
-              <span className="hidden sm:inline">Search</span>
+              <span className="hidden sm:inline">
+                {lang[selectedLanguage].search}
+              </span>
               <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
