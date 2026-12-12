@@ -123,8 +123,12 @@ const Login = () => {
           />
         </div>
         <div className={`flex min-h-screen items-center justify-center px-6 py-28 transition-[opacity,transform] duration-500 ease-out sm:px-12 lg:px-16 ${isSignUp ? "lg:order-1" : ""} ${isTransitioning ? "translate-y-2 opacity-0" : "translate-y-0 opacity-100"}`}>
-          <form className="w-full max-w-[380px] space-y-6" 
-          onSubmit={(event) => event.preventDefault()}
+          <form
+            className="w-full max-w-[380px] space-y-6"
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleBtnClick();
+            }}
           >
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500">
@@ -170,8 +174,9 @@ const Login = () => {
               )}
                 <p className="text-sm leading-6 text-red-500">{errorMsg}</p>
             </div>
-            <button className="w-full rounded-lg bg-red-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-red-500 focus:outline-none focus:ring-4 focus:ring-red-500/20"
-            onClick = {handleBtnClick}
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-red-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-red-500 focus:outline-none focus:ring-4 focus:ring-red-500/20"
             >
               {isSignUp ? "Create account" : "Sign-In"}
             </button>
