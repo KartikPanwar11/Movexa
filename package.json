@@ -11,8 +11,10 @@
     "deploy": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@tailwindcss/vite": "^4.3.3",
     "firebase": "^13.1.0",
+    "openai": "^7.74.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-redux": "^9.3.0",
